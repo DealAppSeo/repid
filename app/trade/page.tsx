@@ -54,7 +54,7 @@ export default function TradePage() {
       const res = await fetch(`${engineUrl}/api/v1/repid/${agentName}`);
       if (res.ok) {
         const data = await res.json();
-        setScore(data.repid_score || 0);
+        setScore(typeof data.score === 'number' ? data.score : 0); // the engine sends `score`; "NOT_CHECKED" for an unknown agent
       }
     } catch {}
   };
